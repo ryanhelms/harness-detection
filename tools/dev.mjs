@@ -458,7 +458,7 @@ export async function runCheck(repoRoot = REPO_ROOT, { skipTest = false, env = p
     let stageRoot = null;
     try {
       if (Array.isArray(meta.vendor?.output) && meta.vendor.output.length > 0) {
-        stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'rulebook-claude-validate-'));
+        stageRoot = fs.mkdtempSync(path.join(os.tmpdir(), `${meta.name}-claude-validate-`));
         targetDir = path.join(stageRoot, meta.name);
         fs.mkdirSync(targetDir, { recursive: true });
         for (const rel of meta.vendor.output) {
