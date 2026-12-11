@@ -28,6 +28,14 @@ All code written across every repository and language (TypeScript, Python, Go, R
 - Structure all frontend/UI code into **Atoms** (token-driven primitives: buttons, badges, inputs, icons) -> **Molecules** (composed groups: form fields, search bars, metric cards) -> **Organisms** (domain sections: navbars, comparison grids, editors) -> **Templates** (page layout wireframes) -> **Pages** (route-bound views with state/data).
 - Reuse shared design tokens and component primitives (`@ryanhelms/tokens`, `@ryanhelms/ui` where applicable) rather than duplicating ad-hoc styles or monolithic page components.
 
+# Git Worktrees & Post-Merge Cleanup
+
+All repositories and agents MUST follow this worktree convention and cleanup lifecycle:
+
+- **Canonical path:** Create every git worktree at `~/.worktrees/<repo-name>/<task-or-issue-number>-<task-description>` (kebab-case, e.g., `~/.worktrees/rulebook/42-add-worktree-rule`). Never create ad-hoc worktrees inside the repository or sibling workspace directories.
+- **Mandatory post-merge cleanup:** Every agent MUST clean up its worktree (`git worktree remove <path>`, `git worktree prune`, and remove the merged local branch) after the branch/PR is merged.
+- **Immediate cleanup on merge detection:** You may move on to another task while waiting for a merge; however, as soon as the merge is detected complete, immediately pause to clean up the worktree, then go back to what you were doing.
+
 # Secrets and Public Repository Hygiene
 
 - Never commit API tokens, GitHub App private keys, `.env` files, or Cloudflare `account_id` values into public repositories.

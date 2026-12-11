@@ -3,14 +3,14 @@
   "resolvedOrder": [
     "plugin-site-rulebook-hub"
   ],
-  "pulledAt": "2026-12-11T12:47:17.856Z",
+  "pulledAt": "2026-12-11T13:03:23.959Z",
   "hubs": {
     "plugin-site-rulebook-hub": {
       "direct": true,
       "via": [],
       "parents": [],
       "remote": "https://github.com/ryanhelms/plugin-site-rulebook-hub.git",
-      "commit": "1af1751b5a8e6da8871acfa08300ea7d2ae218dc",
+      "commit": "ecc757231bb7633f742aee6792bbe930285b0525",
       "packs": [
         "plugin-full"
       ],
@@ -39,6 +39,13 @@
       "source": "rules/global/documentation-standard.md",
       "sha256": "204e16eab9907bf323f80875a7dcb0bed6b3ef459bf0496d91311a2e820b3ff9",
       "locked": false,
+      "viaHubs": []
+    },
+    "hub/plugin-site-rulebook-hub/global/git-worktrees.md": {
+      "hub": "plugin-site-rulebook-hub",
+      "source": "rules/global/git-worktrees.md",
+      "sha256": "44fa55a237255f756a1ec76bfa54e358bd0c5a8f13dd1c3d3d4acd87d7541792",
+      "locked": true,
       "viaHubs": []
     },
     "hub/plugin-site-rulebook-hub/global/security-no-secrets.md": {
