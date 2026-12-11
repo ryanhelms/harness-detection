@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "headline": "Real-time AI harness registry for every plugin",
   "summary": "Zero-dependency coding-agent harness discovery plugin writing an atomic ~/.config/harness-detection/ registry, live filesystem watcher, self-evolving 16-harness catalog, declarative push subscribers, and interactive fleet adoption wizard.",
   "marketplace": "ryanhelms/marketplace",
@@ -71,6 +71,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-11",
+      "summary": "SPI provider isolation & wire envelope conformance: guarded registerHarnessDiscoveryProvider() in lib/spi.mjs against clobbering ~/.config/harness-spi/ when HARNESS_DETECTION_HOME is overridden without HARNESS_SPI_HOME (unless HARNESS_DETECTION_FORCE_SPI_REGISTER=1), aligned scripts/spi-provider.mjs wire responses to spi 0.2 and contractVersion 1.0.0 with normalized get-harness fields, and added harness-discovery@1 schema and isolation regression tests."
+    },
     {
       "version": "0.3.0",
       "date": "2026-12-11",

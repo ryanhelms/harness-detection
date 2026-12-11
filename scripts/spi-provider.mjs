@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// Harness SPI v0.1 exec wire handler for harness-detection implementing harness-discovery@1.
+// Harness SPI v0.2 exec wire handler for harness-detection implementing harness-discovery@1.
 import fs from 'node:fs';
 import { discoverUnknownHarnesses } from '../lib/discover.mjs';
 import { readJsonSafe, registryPath } from '../lib/paths.mjs';
 import { getHarnessDetail, scanSystem, scanWorkspace } from '../lib/scanner.mjs';
+import { HARNESS_DISCOVERY_CONTRACT_VERSION, SPI_VERSION } from '../lib/spi.mjs';
 
 const PROVIDER_ID = 'harness-detection';
 
 function writeResp(payload) {
-  process.stdout.write(`${JSON.stringify({ spi: '0.1', provider: PROVIDER_ID, ...payload })}\n`);
+  process.stdout.write(
+    `${JSON.stringify({ spi: SPI_VERSION, provider: PROVIDER_ID, contractVersion: HARNESS_DISCOVERY_CONTRACT_VERSION, ...payload })}\n`,
+  );
 }
 
 function loadOrScanRegistry(env) {
@@ -48,7 +51,13 @@ function main() {
         if (ws.ok && ws.workspace) {
           for (const id of ws.workspace.detectedIds || []) detected.add(id);
           for (const [k, v] of Object.entries(ws.workspace.harnesses || {})) {
-            harnesses[k] = { ...(harnesses[k] || {}), ...v };
+            harnesses[k] = {
+              configDir: null,
+              version: null,
+              detected: true,
+              ...(harnesses[k] || {}),
+              ...v,
+            };
           }
         }
       }
@@ -76,7 +85,22 @@ function main() {
         return;
       }
       const det = getHarnessDetail(params.id, { env, rescan: false });
-      writeResp({ id: reqId, ok: true, result: { harness: det.ok ? det.harness : null } });
+      let harness = null;
+      if (det.ok && det.harness) {
+        const { rulebookAdapter: _ra, rulebookInitialized: _ri, ...rest } = det.harness;
+        harness = {
+          ...rest,
+          configDir: det.harness.configDir ?? det.harness.paths?.configDir?.path ?? null,
+          version: det.harness.version ?? det.harness.binaries?.[0]?.version ?? null,
+          adapter: det.harness.adapter ?? null,
+          metadata:
+            det.harness.metadata && typeof det.harness.metadata === 'object' && !Array.isArray(det.harness.metadata)
+              ? det.harness.metadata
+              : null,
+          detected: Boolean(det.harness.detected),
+        };
+      }
+      writeResp({ id: reqId, ok: true, result: { harness } });
       return;
     }
 
