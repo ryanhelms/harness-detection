@@ -93,8 +93,18 @@
         "agentsMdNative": { "type": "boolean" }
       }
     },
+    "adapter": {
+      "type": "string",
+      "description": "Generic adapter identifier for downstream integrations."
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Extensible provider/harness metadata."
+    },
     "rulebookAdapter": {
-      "type": "string"
+      "type": "string",
+      "description": "Deprecated: use adapter and metadata instead."
     },
     "notes": {
       "type": "string"

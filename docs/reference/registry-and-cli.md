@@ -5,8 +5,8 @@ description: Authoritative specification of the ~/.config/harness-detection/ dis
 status: stable
 tags: [reference, schema, cli, mcp, registry, env]
 generated:
-  by: harness-detection/0.1.0
-  at: "2026-12-11T04:00:00Z"
+  by: harness-detection/0.3.0
+  at: "2026-12-11T12:48:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
@@ -41,7 +41,7 @@ All directories use `0700` and files use `0600` permissions; JSON files are writ
 | `hd_discover_unknown` | `discover [--repo <dir>]` | Heuristic scanner for unregistered AI coding harnesses |
 | `hd_register_harness` | `catalog register --file <json>` / `catalog remove <id>` | Validate and register/remove custom harness descriptors (live & watched immediately) |
 | `hd_catalog_update` | `catalog update [--url <u|file>] [--dry-run]` | Pull latest upstream harness catalog into `catalog-cache.json` |
-| `hd_audit_repos` | `audit-repos [--root <dir>...] [--no-installed]` | Scan cloned repos & installed plugins for hardcoded harness detection probes |
+| `hd_audit_repos` | `audit-repos [--root <dir>...] [--no-installed]` | Scan cloned repos & installed plugins for hardcoded harness probes and direct registry coupling |
 
 ### MCP Resources (2)
 

@@ -5,8 +5,8 @@ description: Operate the hybrid live watcher daemon and OS service, wire echo-su
 status: stable
 tags: [watchers, subscribers, discovery, catalog, fleet-adoption]
 generated:
-  by: harness-detection/0.1.0
-  at: "2026-12-11T04:00:00Z"
+  by: harness-detection/0.3.0
+  at: "2026-12-11T12:48:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
@@ -50,7 +50,7 @@ bundled catalog/harnesses.json  <  ~/.config/harness-detection/catalog-cache.jso
 
 ## Interactive Fleet Adoption (`harness-adopt`)
 
-The `harness-adopt` skill runs `hd_audit_repos` across installed plugin folders and cloned repositories (such as `~/GitHub/ryanhelms`), flags hardcoded harness directory/env/binary probes, lets you choose target repositories interactively, migrates each approved repo to a zero-dep `~/.config/harness-detection/registry.json` reader (preserving CI fallback), verifies tests, and opens clean PRs via `gh pr create`.
+The `harness-adopt` skill runs `hd_audit_repos` across installed plugin folders and cloned repositories (such as `~/GitHub/ryanhelms`), flags hardcoded harness directory/env/binary probes and direct `~/.config/harness-detection/` coupling, lets you choose target repositories interactively, migrates each approved repo to a zero-dep Harness SPI Level 0-1 `harness-discovery@1` consumer reader (preserving built-in fallback), verifies tests with zero providers and swapped mock providers, and opens clean PRs via `gh pr create`.
 
 ## Related Documentation
 

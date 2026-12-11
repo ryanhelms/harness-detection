@@ -47,8 +47,18 @@ test('harness-detection registers harness-discovery@1 SPI descriptor, consumes h
                 id: 'nova-ide',
                 name: 'Nova AI IDE',
                 vendor: 'Nova',
+                adapter: 'nova',
+                metadata: { tier: 'extension' },
                 globalPaths: { configDir: '~/.nova-ide' },
                 projectMarkers: ['.nova-ide'],
+              },
+              {
+                id: 'legacy-ide',
+                name: 'Legacy IDE',
+                vendor: 'Legacy',
+                rulebookAdapter: 'legacy-fallback',
+                globalPaths: { configDir: '~/.legacy-ide' },
+                projectMarkers: ['.legacy-ide'],
               },
             ],
           },
@@ -60,7 +70,11 @@ test('harness-detection registers harness-discovery@1 SPI descriptor, consumes h
 
     const cat = loadMergedCatalog({ env });
     assert.ok(cat.byId.has('nova-ide'), 'harness-catalog@1 contribution should merge into catalog');
-    assert.equal(cat.layers.spiCatalog.count, 1);
+    assert.equal(cat.byId.get('nova-ide')?.adapter, 'nova');
+    assert.deepEqual(cat.byId.get('nova-ide')?.metadata, { tier: 'extension' });
+    assert.equal(cat.byId.get('legacy-ide')?.adapter, 'legacy-fallback');
+    assert.equal('rulebookAdapter' in (cat.byId.get('legacy-ide') || {}), false);
+    assert.equal(cat.layers.spiCatalog.count, 2);
 
     // 2. scanSystem registers hybrid provider descriptor in ~/.config/harness-spi/
     const scan = scanSystem({ env, skipVersionExec: true, emitEvents: false });

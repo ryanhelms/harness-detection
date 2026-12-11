@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "headline": "Real-time AI harness registry for every plugin",
   "summary": "Zero-dependency coding-agent harness discovery plugin writing an atomic ~/.config/harness-detection/ registry, live filesystem watcher, self-evolving 16-harness catalog, declarative push subscribers, and interactive fleet adoption wizard.",
   "marketplace": "ryanhelms/marketplace",
@@ -48,7 +48,7 @@
     {
       "kind": "skill",
       "name": "harness-adopt",
-      "summary": "Interactive fleet wizard scanning installed plugins and cloned repos for hardcoded harness detection and opening clean migration PRs."
+      "summary": "Interactive fleet wizard scanning installed plugins and cloned repos for hardcoded harness detection or direct registry coupling and opening Harness SPI (harness-discovery@1) migration PRs."
     },
     {
       "kind": "mcp",
@@ -71,6 +71,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.3.0",
+      "date": "2026-12-11",
+      "summary": "Wave 1 SPI cleanup: rewrote harness-adopt and repo-auditor to detect harness-discovery@1 SPI adoption, flag direct ~/.config/harness-detection/ coupling, and emit a zero-dependency Level 0-1 SPI consumer reader; wired isSpiPathSuppressed() into lib/watcher.mjs to halt suppressed rescans/events; removed consumer-specific rulebookInitialized probing; and deprecated rulebookAdapter in favor of generic adapter + metadata."
+    },
     {
       "version": "0.2.0",
       "date": "2026-12-11",

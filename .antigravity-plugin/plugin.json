@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Real-time coding-agent harness discovery, self-evolving 16-harness catalog, live file watchers, atomic ~/.config/harness-detection/ registry, subscriber push triggers, and interactive fleet adoption wizard.",
   "author": "ryanhelms",
   "repository": "https://github.com/ryanhelms/harness-detection",

@@ -49,7 +49,7 @@
         "symlinks": true,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "claude"
+      "adapter": "claude"
     },
     {
       "id": "codex",
@@ -97,7 +97,7 @@
         "symlinks": false,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "codex",
+      "adapter": "codex",
       "notes": ".codex/rules/ holds Starlark *.rules execpolicy files, not Markdown prompt rules."
     },
     {
@@ -152,7 +152,7 @@
         "symlinks": true,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "antigravity"
+      "adapter": "antigravity"
     },
     {
       "id": "gemini-cli",
@@ -196,7 +196,7 @@
         "symlinks": true,
         "agentsMdNative": false
       },
-      "rulebookAdapter": "antigravity"
+      "adapter": "antigravity"
     },
     {
       "id": "cursor",
@@ -247,7 +247,7 @@
         "symlinks": true,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "cursor"
+      "adapter": "cursor"
     },
     {
       "id": "copilot",
@@ -292,7 +292,7 @@
         "symlinks": true,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "copilot"
+      "adapter": "copilot"
     },
     {
       "id": "windsurf",
@@ -340,7 +340,7 @@
         "symlinks": true,
         "agentsMdNative": true
       },
-      "rulebookAdapter": "windsurf"
+      "adapter": "windsurf"
     },
     {
       "id": "opencode",
