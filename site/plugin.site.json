@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "headline": "Real-time AI harness registry for every plugin",
   "summary": "Zero-dependency coding-agent harness discovery plugin writing an atomic ~/.config/harness-detection/ registry, live filesystem watcher, self-evolving 16-harness catalog, declarative push subscribers, and interactive fleet adoption wizard.",
   "marketplace": "ryanhelms/marketplace",

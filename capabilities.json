@@ -1,10 +1,11 @@
 {
-  "spiVersion": "0.1",
+  "spiVersion": "0.2",
   "plugin": "harness-detection",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "provides": [
     {
       "contract": "harness-discovery@1",
+      "contractVersion": "1.0.0",
       "id": "harness-detection",
       "priority": 100,
       "stage": "default",
@@ -24,6 +25,7 @@
   "consumes": [
     {
       "contract": "harness-catalog@1",
+      "contractRange": "^1.0.0",
       "cardinality": "collection",
       "required": false,
       "requiredFeatures": ["list-definitions"],
