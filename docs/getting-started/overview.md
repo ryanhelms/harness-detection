@@ -5,8 +5,8 @@ description: Real-time coding-agent harness discovery plugin writing an atomic ~
 status: stable
 tags: [overview, architecture, registry, watchers, harnesses]
 generated:
-  by: harness-detection/0.1.0
-  at: "2026-12-11T04:00:00Z"
+  by: harness-detection/0.2.0
+  at: "2026-12-11T10:45:00Z"
 stale_after: "2027-06-11T00:00:00Z"
 ---
 
@@ -28,9 +28,13 @@ The catalog is **self-evolving across 3 layers** (`bundled < catalog-cache.json 
 
 `~/.config/harness-detection/` is created with owner-only `0700`/`0600` permissions and **never** reads or persists API keys, OAuth tokens, cookies, `.env` files, or MCP `env` secret values. Only structural paths, binary versions, SHA-256 hashes of instruction/policy files, plugin names, and MCP server names are recorded.
 
-## Zero-Coupling Consumer Pattern
+## Zero-Coupling Harness SPI v0.1 Integration
 
-Downstream plugins like **`rulebook`** read `~/.config/harness-detection/registry.json` directly using standard Node `fs.readFileSync` (with graceful offline/CI fallback when absent) and optionally register declarative push triggers in `~/.config/harness-detection/subscribers/*.json`.
+Harness Detection is the inaugural reference provider for the open **[Harness SPI](https://harness-spi.helms.ai)** standard:
+
+- **Provides `harness-discovery@1` (`hybrid`: `state` + `exec`):** Registers an atomic `0600` provider descriptor in `~/.config/harness-spi/contracts/harness-discovery@1/providers/harness-detection.json` with sub-millisecond `state` reads and `scripts/spi-provider.mjs` `exec` fallback.
+- **Consumes `harness-catalog@1` (`collection`):** Automatically merges external harness definitions dropped into `~/.config/harness-spi/contracts/harness-catalog@1/providers/*.json` alongside its 3-layer catalog.
+- **Contract-Scoped CloudEvents:** Dispatches typed `instruction.changed`, `policy.changed`, `harness.installed`, and `harness.removed` events to `~/.config/harness-spi/contracts/harness-discovery@1/subscriptions/` while honoring contract-scoped `suppressions/`.
 
 ## Related Documentation
 

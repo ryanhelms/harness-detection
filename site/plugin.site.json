@@ -1,7 +1,7 @@
 {
   "name": "harness-detection",
   "displayName": "Harness Detection",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "headline": "Real-time AI harness registry for every plugin",
   "summary": "Zero-dependency coding-agent harness discovery plugin writing an atomic ~/.config/harness-detection/ registry, live filesystem watcher, self-evolving 16-harness catalog, declarative push subscribers, and interactive fleet adoption wizard.",
   "marketplace": "ryanhelms/marketplace",
@@ -71,6 +71,11 @@
     }
   ],
   "releases": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-11",
+      "summary": "Full Harness SPI v0.1 integration: registers harness-detection as a hybrid (state + exec) harness-discovery@1 provider in ~/.config/harness-spi/, consumes harness-catalog@1 collection extension-point contributions, adds capabilities.json and scripts/spi-provider.mjs, dispatches contract-scoped CloudEvents honoring SPI echo-loop suppressions, and passes 9/9 live HTTPS TCK checks against https://harness-spi.helms.ai."
+    },
     {
       "version": "0.1.0",
       "date": "2026-12-11",

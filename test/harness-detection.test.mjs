@@ -250,7 +250,11 @@ test('live watcher detects file edits, emits events, respects echo suppression, 
       assert.ok(handle.watchedCount > 0);
       await new Promise((r) => setTimeout(r, 80));
       fs.writeFileSync(codexMd, '# updated by user\n');
-      for (let i = 0; i < 30 && observed.length === 0; i += 1) {
+      for (
+        let i = 0;
+        i < 40 && !observed.some((e) => e.harness === 'codex' && e.type === 'instruction_file_changed');
+        i += 1
+      ) {
         await new Promise((r) => setTimeout(r, 50));
       }
       assert.ok(

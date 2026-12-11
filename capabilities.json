@@ -1,0 +1,34 @@
+{
+  "spiVersion": "0.1",
+  "plugin": "harness-detection",
+  "version": "0.2.0",
+  "provides": [
+    {
+      "contract": "harness-discovery@1",
+      "id": "harness-detection",
+      "priority": 100,
+      "stage": "default",
+      "features": [
+        "detect",
+        "resolve-homes",
+        "get-harness",
+        "workspace-scan",
+        "watch-events",
+        "echo-suppression",
+        "scan",
+        "discover-unknown"
+      ],
+      "transports": ["state", "exec"]
+    }
+  ],
+  "consumes": [
+    {
+      "contract": "harness-catalog@1",
+      "cardinality": "collection",
+      "required": false,
+      "requiredFeatures": ["list-definitions"],
+      "fallback": "bundled-3-layer-catalog"
+    }
+  ],
+  "subscribes": []
+}
