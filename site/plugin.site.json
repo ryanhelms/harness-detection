@@ -1,0 +1,80 @@
+{
+  "name": "harness-detection",
+  "displayName": "Harness Detection",
+  "version": "0.1.0",
+  "headline": "Real-time AI harness registry for every plugin",
+  "summary": "Zero-dependency coding-agent harness discovery plugin writing an atomic ~/.config/harness-detection/ registry, live filesystem watcher, self-evolving 16-harness catalog, declarative push subscribers, and interactive fleet adoption wizard.",
+  "marketplace": "ryanhelms/marketplace",
+  "marketplaceAlias": "ryanhelms",
+  "repository": "https://github.com/ryanhelms/harness-detection",
+  "license": "MIT",
+  "customDomain": "harness-detection.helms.ai",
+  "harnesses": [
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "command": "/plugin install harness-detection --marketplace ryanhelms/marketplace",
+      "note": "Restart Claude Code after install (or run npm run dev:claude for zero-install live dev)."
+    },
+    {
+      "id": "codex",
+      "label": "OpenAI Codex",
+      "command": "codex plugin marketplace add https://github.com/ryanhelms/marketplace",
+      "note": "Enable harness-detection@ryanhelms in /plugins."
+    },
+    {
+      "id": "antigravity",
+      "label": "Google Antigravity",
+      "command": "cp -R plugins/harness-detection ~/.gemini/config/plugins/harness-detection",
+      "note": "Ships native .antigravity-plugin/plugin.json, mcp_config.json, and hooks.json."
+    }
+  ],
+  "capabilities": [
+    {
+      "kind": "skill",
+      "name": "harness-detect",
+      "summary": "Inspect live detected harnesses, versions, config/rule/policy paths, capabilities, plugins, and workspace markers from ~/.config/harness-detection/."
+    },
+    {
+      "kind": "skill",
+      "name": "harness-watch",
+      "summary": "Manage the real-time watcher daemon or macOS LaunchAgent / Linux systemd user service, inspect events.jsonl, and register push subscribers."
+    },
+    {
+      "kind": "skill",
+      "name": "harness-discover",
+      "summary": "Discover unknown local AI harnesses heuristically, research and register new harnesses via prompt, and sync remote catalog updates."
+    },
+    {
+      "kind": "skill",
+      "name": "harness-adopt",
+      "summary": "Interactive fleet wizard scanning installed plugins and cloned repos for hardcoded harness detection and opening clean migration PRs."
+    },
+    {
+      "kind": "mcp",
+      "name": "harness-detection",
+      "summary": "Zero-dependency JSON-RPC 2.0 stdio MCP server exposing 11 hd_* tools and 2 live registry/catalog resources."
+    }
+  ],
+  "quickstart": [
+    {
+      "title": "Scan installed harnesses and write ~/.config/harness-detection/registry.json",
+      "command": "node scripts/harness-detection.mjs scan"
+    },
+    {
+      "title": "Start or install the persistent OS-native live filesystem watcher",
+      "command": "node scripts/harness-detection.mjs watch install-service"
+    },
+    {
+      "title": "Audit cloned plugin repos for hardcoded harness probes to migrate",
+      "command": "node scripts/harness-detection.mjs audit-repos --root ~/GitHub/ryanhelms"
+    }
+  ],
+  "releases": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-11",
+      "summary": "Initial release of Harness Detection: 16-harness self-evolving 3-layer catalog, atomic ~/.config/harness-detection/ registry, hybrid real-time filesystem watcher (SessionStart auto-start + LaunchAgent/systemd service), declarative push subscribers with echo suppression, heuristic unknown-harness discovery, prompt-driven registration, interactive fleet adoption wizard, 11 MCP tools, and OKF 0.2 docs portal."
+    }
+  ]
+}

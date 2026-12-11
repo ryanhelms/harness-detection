@@ -1,0 +1,752 @@
+{
+  "catalogVersion": "1.0.0",
+  "updatedAt": "2026-12-11T00:00:00Z",
+  "source": "https://raw.githubusercontent.com/ryanhelms/harness-detection/main/catalog/harnesses.json",
+  "harnesses": [
+    {
+      "id": "claude",
+      "displayName": "Claude Code",
+      "vendor": "Anthropic",
+      "homepage": "https://code.claude.com",
+      "category": "hybrid",
+      "envOverrides": { "configDir": ["CLAUDE_CONFIG_DIR"] },
+      "binaries": [{ "name": "claude", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Claude.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.claude",
+        "instructionFiles": ["~/.claude/CLAUDE.md"],
+        "rulesDirs": ["~/.claude/rules"],
+        "policyDirs": [],
+        "skillsDirs": ["~/.claude/skills"],
+        "pluginsDirs": ["~/.claude/plugins"],
+        "mcpConfigFiles": ["~/.claude.json", "~/.claude/settings.json"],
+        "hooksFiles": ["~/.claude/settings.json"],
+        "settingsFiles": ["~/.claude/settings.json"]
+      },
+      "projectPaths": {
+        "markers": [".claude", "CLAUDE.md", "CLAUDE.local.md", ".mcp.json"],
+        "instructionFiles": ["CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"],
+        "rulesDirs": [".claude/rules"],
+        "policyDirs": [],
+        "skillsDirs": [".claude/skills"],
+        "mcpConfigFiles": [".mcp.json", ".claude/settings.json"],
+        "hooksFiles": [".claude/settings.json", "hooks/hooks.json"],
+        "settingsFiles": [".claude/settings.json", ".claude/settings.local.json"]
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": true,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": true,
+        "skills": true,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "claude"
+    },
+    {
+      "id": "codex",
+      "displayName": "OpenAI Codex",
+      "vendor": "OpenAI",
+      "homepage": "https://developers.openai.com/codex",
+      "category": "hybrid",
+      "envOverrides": { "configDir": ["CODEX_HOME"] },
+      "binaries": [{ "name": "codex", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Codex.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.codex",
+        "instructionFiles": ["~/.codex/AGENTS.md", "~/.codex/AGENTS.override.md"],
+        "rulesDirs": [],
+        "policyDirs": ["~/.codex/rules"],
+        "skillsDirs": ["~/.codex/skills", "~/.agents/skills"],
+        "pluginsDirs": ["~/.codex/plugins"],
+        "mcpConfigFiles": ["~/.codex/config.toml"],
+        "hooksFiles": ["~/.codex/hooks.json"],
+        "settingsFiles": ["~/.codex/config.toml"]
+      },
+      "projectPaths": {
+        "markers": [".codex", "AGENTS.md", "AGENTS.override.md"],
+        "instructionFiles": ["AGENTS.md", "AGENTS.override.md"],
+        "rulesDirs": [],
+        "policyDirs": [".codex/rules"],
+        "skillsDirs": [".agents/skills", ".codex/skills"],
+        "mcpConfigFiles": [".codex/config.toml"],
+        "hooksFiles": [".codex/hooks.json"],
+        "settingsFiles": [".codex/config.toml"]
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": true,
+        "mcp": true,
+        "hooks": true,
+        "skills": true,
+        "plugins": true,
+        "symlinks": false,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "codex",
+      "notes": ".codex/rules/ holds Starlark *.rules execpolicy files, not Markdown prompt rules."
+    },
+    {
+      "id": "antigravity",
+      "displayName": "Google Antigravity",
+      "vendor": "Google",
+      "homepage": "https://antigravity.google",
+      "category": "agent-platform",
+      "envOverrides": { "configDir": ["GEMINI_CONFIG_DIR"] },
+      "binaries": [{ "name": "agy", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Antigravity.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.gemini/config",
+        "altConfigDirs": ["~/.gemini/antigravity"],
+        "instructionFiles": [
+          "~/.gemini/config/AGENTS.md",
+          "~/.gemini/config/GEMINI.md",
+          "~/.gemini/AGENTS.md",
+          "~/.gemini/GEMINI.md"
+        ],
+        "rulesDirs": ["~/.gemini/config/rules"],
+        "policyDirs": [],
+        "skillsDirs": ["~/.gemini/config/skills", "~/.agents/skills"],
+        "pluginsDirs": ["~/.gemini/config/plugins"],
+        "mcpConfigFiles": ["~/.gemini/config/mcp_config.json", "~/.gemini/antigravity/mcp_config.json"],
+        "hooksFiles": ["~/.gemini/config/hooks.json"],
+        "settingsFiles": ["~/.gemini/config/plugins.json", "~/.gemini/config/rules.json"]
+      },
+      "projectPaths": {
+        "markers": [".agents", "GEMINI.md", ".gemini"],
+        "instructionFiles": ["AGENTS.md", "GEMINI.md", ".agents/AGENTS.md", ".agents/GEMINI.md"],
+        "rulesDirs": [".agents/rules"],
+        "policyDirs": [],
+        "skillsDirs": [".agents/skills"],
+        "mcpConfigFiles": [".agents/mcp_config.json", "mcp_config.json"],
+        "hooksFiles": [".agents/hooks.json", "hooks.json"],
+        "settingsFiles": [".agents/plugins.json", ".agents/rules.json"]
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": true,
+        "skills": true,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "antigravity"
+    },
+    {
+      "id": "gemini-cli",
+      "displayName": "Gemini CLI",
+      "vendor": "Google",
+      "homepage": "https://github.com/google-gemini/gemini-cli",
+      "category": "cli",
+      "envOverrides": { "configDir": ["GEMINI_CLI_HOME"] },
+      "binaries": [{ "name": "gemini", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.gemini",
+        "instructionFiles": ["~/.gemini/GEMINI.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": ["~/.gemini/skills"],
+        "pluginsDirs": ["~/.gemini/extensions"],
+        "mcpConfigFiles": ["~/.gemini/settings.json"],
+        "hooksFiles": ["~/.gemini/settings.json"],
+        "settingsFiles": ["~/.gemini/settings.json"]
+      },
+      "projectPaths": {
+        "markers": [".gemini/settings.json", "GEMINI.md"],
+        "instructionFiles": ["GEMINI.md", ".gemini/GEMINI.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [".gemini/skills"],
+        "mcpConfigFiles": [".gemini/settings.json"],
+        "hooksFiles": [".gemini/settings.json"],
+        "settingsFiles": [".gemini/settings.json"]
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": true,
+        "skills": true,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": false
+      },
+      "rulebookAdapter": "antigravity"
+    },
+    {
+      "id": "cursor",
+      "displayName": "Cursor",
+      "vendor": "Anysphere",
+      "homepage": "https://cursor.com",
+      "category": "ide",
+      "envOverrides": {},
+      "binaries": [
+        { "name": "cursor", "versionArgs": ["--version"] },
+        { "name": "cursor-agent", "versionArgs": ["--version"] }
+      ],
+      "apps": {
+        "darwin": ["/Applications/Cursor.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.cursor",
+        "instructionFiles": [],
+        "rulesDirs": ["~/.cursor/rules"],
+        "policyDirs": [],
+        "skillsDirs": ["~/.cursor/skills"],
+        "pluginsDirs": ["~/.cursor/extensions"],
+        "mcpConfigFiles": ["~/.cursor/mcp.json"],
+        "hooksFiles": ["~/.cursor/hooks.json"],
+        "settingsFiles": ["~/.cursor/cli-config.json"]
+      },
+      "projectPaths": {
+        "markers": [".cursor", ".cursorrules"],
+        "instructionFiles": [".cursorrules", "AGENTS.md"],
+        "rulesDirs": [".cursor/rules"],
+        "policyDirs": [],
+        "skillsDirs": [".cursor/skills"],
+        "mcpConfigFiles": [".cursor/mcp.json"],
+        "hooksFiles": [".cursor/hooks.json"],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": true,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": true,
+        "skills": true,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "cursor"
+    },
+    {
+      "id": "copilot",
+      "displayName": "GitHub Copilot",
+      "vendor": "GitHub",
+      "homepage": "https://github.com/features/copilot",
+      "category": "ide-extension",
+      "envOverrides": {},
+      "binaries": [{ "name": "copilot", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.copilot",
+        "altConfigDirs": ["~/.config/github-copilot"],
+        "instructionFiles": ["~/.copilot/copilot-instructions.md"],
+        "rulesDirs": ["~/.copilot/instructions"],
+        "policyDirs": [],
+        "skillsDirs": ["~/.copilot/skills"],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.copilot/mcp-config.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.copilot/config.json"]
+      },
+      "projectPaths": {
+        "markers": [".github/copilot-instructions.md", ".github/instructions"],
+        "instructionFiles": [".github/copilot-instructions.md", "AGENTS.md"],
+        "rulesDirs": [".github/instructions"],
+        "policyDirs": [],
+        "skillsDirs": [".github/skills"],
+        "mcpConfigFiles": [".vscode/mcp.json"],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": true,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": true,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "copilot"
+    },
+    {
+      "id": "windsurf",
+      "displayName": "Windsurf",
+      "vendor": "Codeium",
+      "homepage": "https://windsurf.com",
+      "category": "ide",
+      "envOverrides": {},
+      "binaries": [{ "name": "windsurf", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Windsurf.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.codeium/windsurf",
+        "instructionFiles": ["~/.codeium/windsurf/memories/global_rules.md"],
+        "rulesDirs": ["~/.codeium/windsurf/memories"],
+        "policyDirs": [],
+        "skillsDirs": ["~/.codeium/windsurf/skills"],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.codeium/windsurf/mcp_config.json"],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "projectPaths": {
+        "markers": [".windsurf", ".windsurfrules"],
+        "instructionFiles": [".windsurfrules", "AGENTS.md"],
+        "rulesDirs": [".windsurf/rules"],
+        "policyDirs": [],
+        "skillsDirs": [".windsurf/skills"],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": true,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": true
+      },
+      "rulebookAdapter": "windsurf"
+    },
+    {
+      "id": "opencode",
+      "displayName": "OpenCode",
+      "vendor": "SST",
+      "homepage": "https://opencode.ai",
+      "category": "cli",
+      "envOverrides": { "configDir": ["OPENCODE_CONFIG_DIR"] },
+      "binaries": [{ "name": "opencode", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/OpenCode.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.config/opencode",
+        "instructionFiles": ["~/.config/opencode/AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": ["~/.config/opencode/skills"],
+        "pluginsDirs": ["~/.config/opencode/plugins"],
+        "mcpConfigFiles": ["~/.config/opencode/opencode.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.config/opencode/opencode.json"]
+      },
+      "projectPaths": {
+        "markers": ["opencode.json", ".opencode"],
+        "instructionFiles": ["AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [".opencode/skills"],
+        "mcpConfigFiles": ["opencode.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["opencode.json"]
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": true,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": true
+      }
+    },
+    {
+      "id": "cline",
+      "displayName": "Cline",
+      "vendor": "Cline",
+      "homepage": "https://cline.bot",
+      "category": "ide-extension",
+      "envOverrides": {},
+      "binaries": [{ "name": "cline", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.cline",
+        "instructionFiles": [],
+        "rulesDirs": ["~/.cline/rules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.cline/data/settings/cline_mcp_settings.json"],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "projectPaths": {
+        "markers": [".clinerules"],
+        "instructionFiles": [".clinerules"],
+        "rulesDirs": [".clinerules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": false
+      }
+    },
+    {
+      "id": "roo-code",
+      "displayName": "Roo Code",
+      "vendor": "Roo Code",
+      "homepage": "https://roocode.com",
+      "category": "ide-extension",
+      "envOverrides": {},
+      "binaries": [],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.roo",
+        "instructionFiles": [],
+        "rulesDirs": ["~/.roo/rules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "projectPaths": {
+        "markers": [".roo", ".roorules"],
+        "instructionFiles": [".roorules"],
+        "rulesDirs": [".roo/rules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [".roo/mcp.json"],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": false
+      }
+    },
+    {
+      "id": "aider",
+      "displayName": "Aider",
+      "vendor": "Aider",
+      "homepage": "https://aider.chat",
+      "category": "cli",
+      "envOverrides": {},
+      "binaries": [{ "name": "aider", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.aider",
+        "instructionFiles": ["~/.aider.conf.yml"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.aider.conf.yml"]
+      },
+      "projectPaths": {
+        "markers": [".aider.conf.yml", "CONVENTIONS.md"],
+        "instructionFiles": ["CONVENTIONS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": [".aider.conf.yml"]
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": false,
+        "hooks": false,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": false
+      }
+    },
+    {
+      "id": "continue",
+      "displayName": "Continue",
+      "vendor": "Continue",
+      "homepage": "https://continue.dev",
+      "category": "ide-extension",
+      "envOverrides": {},
+      "binaries": [{ "name": "cn", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.continue",
+        "instructionFiles": [],
+        "rulesDirs": ["~/.continue/rules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.continue/config.yaml"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.continue/config.yaml"]
+      },
+      "projectPaths": {
+        "markers": [".continue", ".continuerules"],
+        "instructionFiles": [".continuerules"],
+        "rulesDirs": [".continue/rules"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [".continue/mcpServers"],
+        "hooksFiles": [],
+        "settingsFiles": [".continue/config.yaml"]
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": false
+      }
+    },
+    {
+      "id": "goose",
+      "displayName": "Goose",
+      "vendor": "Block",
+      "homepage": "https://block.github.io/goose",
+      "category": "cli",
+      "envOverrides": {},
+      "binaries": [{ "name": "goose", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Goose.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.config/goose",
+        "instructionFiles": ["~/.config/goose/.goosehints"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.config/goose/config.yaml"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.config/goose/config.yaml"]
+      },
+      "projectPaths": {
+        "markers": [".goosehints"],
+        "instructionFiles": [".goosehints", "AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": true
+      }
+    },
+    {
+      "id": "kiro",
+      "displayName": "Kiro (Amazon Q)",
+      "vendor": "AWS",
+      "homepage": "https://kiro.dev",
+      "category": "ide",
+      "envOverrides": {},
+      "binaries": [
+        { "name": "kiro", "versionArgs": ["--version"] },
+        { "name": "kiro-cli", "versionArgs": ["--version"] }
+      ],
+      "apps": {
+        "darwin": ["/Applications/Kiro.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.kiro",
+        "instructionFiles": [],
+        "rulesDirs": ["~/.kiro/steering"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.kiro/settings/mcp.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.kiro/settings/mcp.json"]
+      },
+      "projectPaths": {
+        "markers": [".kiro"],
+        "instructionFiles": [],
+        "rulesDirs": [".kiro/steering"],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [".kiro/settings/mcp.json"],
+        "hooksFiles": [".kiro/hooks"],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": true,
+        "globs": true,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": true,
+        "skills": false,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": true
+      }
+    },
+    {
+      "id": "amp",
+      "displayName": "Sourcegraph Amp",
+      "vendor": "Sourcegraph",
+      "homepage": "https://ampcode.com",
+      "category": "hybrid",
+      "envOverrides": {},
+      "binaries": [{ "name": "amp", "versionArgs": ["--version"] }],
+      "apps": { "darwin": [], "linux": [], "win32": [] },
+      "globalPaths": {
+        "configDir": "~/.config/amp",
+        "instructionFiles": ["~/.config/amp/AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.config/amp/settings.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.config/amp/settings.json"]
+      },
+      "projectPaths": {
+        "markers": [".amp"],
+        "instructionFiles": ["AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [],
+        "hooksFiles": [],
+        "settingsFiles": []
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": true,
+        "plugins": false,
+        "symlinks": true,
+        "agentsMdNative": true
+      }
+    },
+    {
+      "id": "zed",
+      "displayName": "Zed AI",
+      "vendor": "Zed Industries",
+      "homepage": "https://zed.dev",
+      "category": "ide",
+      "envOverrides": {},
+      "binaries": [{ "name": "zed", "versionArgs": ["--version"] }],
+      "apps": {
+        "darwin": ["/Applications/Zed.app"],
+        "linux": [],
+        "win32": []
+      },
+      "globalPaths": {
+        "configDir": "~/.config/zed",
+        "instructionFiles": [],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "pluginsDirs": [],
+        "mcpConfigFiles": ["~/.config/zed/settings.json"],
+        "hooksFiles": [],
+        "settingsFiles": ["~/.config/zed/settings.json"]
+      },
+      "projectPaths": {
+        "markers": [".zed", ".rules"],
+        "instructionFiles": ["AGENTS.md"],
+        "rulesDirs": [],
+        "policyDirs": [],
+        "skillsDirs": [],
+        "mcpConfigFiles": [".zed/settings.json"],
+        "hooksFiles": [],
+        "settingsFiles": [".zed/settings.json"]
+      },
+      "capabilities": {
+        "markdownRules": false,
+        "globs": false,
+        "braceExpansion": false,
+        "execpolicy": false,
+        "mcp": true,
+        "hooks": false,
+        "skills": false,
+        "plugins": true,
+        "symlinks": true,
+        "agentsMdNative": true
+      }
+    }
+  ]
+}

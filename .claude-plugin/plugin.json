@@ -1,0 +1,24 @@
+{
+  "name": "harness-detection",
+  "version": "0.1.0",
+  "description": "Real-time coding-agent harness discovery, self-evolving 16-harness catalog, live file watchers, atomic ~/.config/harness-detection/ registry, subscriber push triggers, and interactive fleet adoption wizard.",
+  "author": {
+    "name": "ryanhelms"
+  },
+  "repository": "https://github.com/ryanhelms/harness-detection",
+  "homepage": "https://harness-detection.helms.ai",
+  "license": "MIT",
+  "keywords": [
+    "harness-detection",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "cursor",
+    "copilot",
+    "windsurf",
+    "watchers",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

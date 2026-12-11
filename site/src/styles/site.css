@@ -1,0 +1,16 @@
+/* Base document rules backed by @ryanhelms/tokens.
+ * Shared site layout, header, hero, section bands, release ledger, and footer live in @ryanhelms/ui (PluginSiteTemplate).
+ * Shared OKF 0.2 documentation browser styles live in @ryanhelms/docs/styles.css.
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--bg-100);
+  color: var(--text-100);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-input);
+  line-height: var(--leading-body);
+}

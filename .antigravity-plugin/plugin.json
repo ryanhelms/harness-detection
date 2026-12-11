@@ -1,0 +1,26 @@
+{
+  "name": "harness-detection",
+  "displayName": "Harness Detection",
+  "version": "0.1.0",
+  "description": "Real-time coding-agent harness discovery, self-evolving 16-harness catalog, live file watchers, atomic ~/.config/harness-detection/ registry, subscriber push triggers, and interactive fleet adoption wizard.",
+  "author": "ryanhelms",
+  "repository": "https://github.com/ryanhelms/harness-detection",
+  "homepage": "https://harness-detection.helms.ai",
+  "license": "MIT",
+  "keywords": [
+    "harness-detection",
+    "claude-code",
+    "codex",
+    "antigravity",
+    "watchers",
+    "mcp"
+  ],
+  "suggestedPrompts": [
+    "Show all coding harnesses detected on this machine and their capabilities",
+    "Discover any unknown AI coding harnesses or add a new harness to the catalog",
+    "Scan my cloned plugin repos for hardcoded harness detection to migrate"
+  ],
+  "skills": [
+    "./skills"
+  ]
+}

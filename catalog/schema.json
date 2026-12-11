@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://harness-detection.helms.ai/schemas/harness.schema.json",
+  "title": "Harness Descriptor",
+  "description": "Declarative definition of a legitimate AI coding-agent harness, its detection signals, native file paths, and capabilities.",
+  "type": "object",
+  "required": ["id", "displayName", "capabilities"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vendor": {
+      "type": "string"
+    },
+    "homepage": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["cli", "ide", "ide-extension", "hybrid", "agent-platform"]
+    },
+    "envOverrides": {
+      "type": "object",
+      "properties": {
+        "configDir": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "binaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "versionArgs": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "apps": {
+      "type": "object",
+      "properties": {
+        "darwin": { "type": "array", "items": { "type": "string" } },
+        "linux": { "type": "array", "items": { "type": "string" } },
+        "win32": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "globalPaths": {
+      "type": "object",
+      "properties": {
+        "configDir": { "type": "string" },
+        "altConfigDirs": { "type": "array", "items": { "type": "string" } },
+        "instructionFiles": { "type": "array", "items": { "type": "string" } },
+        "rulesDirs": { "type": "array", "items": { "type": "string" } },
+        "policyDirs": { "type": "array", "items": { "type": "string" } },
+        "skillsDirs": { "type": "array", "items": { "type": "string" } },
+        "pluginsDirs": { "type": "array", "items": { "type": "string" } },
+        "mcpConfigFiles": { "type": "array", "items": { "type": "string" } },
+        "hooksFiles": { "type": "array", "items": { "type": "string" } },
+        "settingsFiles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "projectPaths": {
+      "type": "object",
+      "properties": {
+        "markers": { "type": "array", "items": { "type": "string" } },
+        "instructionFiles": { "type": "array", "items": { "type": "string" } },
+        "rulesDirs": { "type": "array", "items": { "type": "string" } },
+        "policyDirs": { "type": "array", "items": { "type": "string" } },
+        "skillsDirs": { "type": "array", "items": { "type": "string" } },
+        "mcpConfigFiles": { "type": "array", "items": { "type": "string" } },
+        "hooksFiles": { "type": "array", "items": { "type": "string" } },
+        "settingsFiles": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "properties": {
+        "markdownRules": { "type": "boolean" },
+        "globs": { "type": "boolean" },
+        "braceExpansion": { "type": "boolean" },
+        "execpolicy": { "type": "boolean" },
+        "mcp": { "type": "boolean" },
+        "hooks": { "type": "boolean" },
+        "skills": { "type": "boolean" },
+        "plugins": { "type": "boolean" },
+        "symlinks": { "type": "boolean" },
+        "agentsMdNative": { "type": "boolean" }
+      }
+    },
+    "rulebookAdapter": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
